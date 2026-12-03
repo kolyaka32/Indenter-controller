@@ -16,10 +16,10 @@ typedef struct {
 static StatePacket statePacket;
 typedef struct {
 	Type type;
-	Padding unused;
+	uint16_t temperature;
+	uint32_t time;
 	Position position;
 	Force force;
-	uint16_t temperature;
 } DataPacket;
 static DataPacket dataPacket;
 typedef struct {
@@ -75,9 +75,10 @@ void sendUSBstate() {
 
 void sendUSBpacket() {
 	dataPacket.type = SendPacket;
+	dataPacket.temperature = lastTemp;
+	dataPacket.time = HAL_GetTick();
 	dataPacket.position = motorGetLocation(&motor);
 	dataPacket.force = lastForce;
-	dataPacket.temperature = lastTemp;
 	CDC_Transmit_FS((uint8_t*)&dataPacket, sizeof(dataPacket));
 }
 

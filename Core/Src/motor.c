@@ -89,7 +89,7 @@ void motorSetStop(Motor* _motor) {
 
 void motorCheckStep(Motor* _motor) {
 	// Check, if waiting position and already at target
-	if (waiting == WaitPos && _motor->currentPos == _motor->targetPos) {
+	if (_motor->currentPos == _motor->targetPos && waiting == WaitPos) {
 		// Stop moving
 		HAL_TIM_Base_Stop_IT(_motor->timHandler);
 		// Report of end
